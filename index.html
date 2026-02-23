@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>SereneCare Nursing Services</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ========== CSS STYLES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: #f8f9fa;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white !important;
+        }
+        
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin: 0 5px;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero-section img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            animation: fadeInRight 1s ease;
+        }
+        
+        /* Service Cards */
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+            height: 100%;
+            border: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            border-color: #667eea;
+        }
+        
+        .service-card i {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+        
+        /* Staff Cards */
+        .staff-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .staff-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .staff-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid #667eea;
+            padding: 3px;
+            margin-bottom: 1rem;
+        }
+        
+        .rating {
+            color: #ffd700;
+            margin: 10px 0;
+        }
+        
+        /* Patient Management */
+        .patient-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .patient-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            border-left: 4px solid #667eea;
+        }
+        
+        /* Review Section */
+        .review-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 1rem;
+            border-left: 4px solid #667eea;
+        }
+        
+        /* Forms */
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            width: 100%;
+        }
+        
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102,126,234,0.25);
+        }
+        
+        .btn {
+            border-radius: 10px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            border: none;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-warning {
+            background: #ffc107;
+            color: black;
+        }
+        
+        /* Cards */
+        .card {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px 15px 0 0 !important;
+            padding: 1rem;
+            font-weight: bold;
+        }
+        
+        /* Dashboard */
+        .dashboard-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .dashboard-card i {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+        
+        .dashboard-card h3 {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        /* Payment Methods */
+        .payment-method {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border: 2px solid #eee;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-method:hover {
+            border-color: #667eea;
+            background: #f8f9fa;
+        }
+        
+        .payment-method.selected {
+            border-color: #667eea;
+            background: #e8f0fe;
+        }
+        
+        .payment-method i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Training Modules */
+        .training-module {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        /* Chat Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 300px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: none;
+        }
+        
+        .chat-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 15px 15px 0 0;
+            cursor: pointer;
+        }
+        
+        .chat-messages {
+            height: 250px;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+        
+        .chat-input {
+            border-top: 1px solid #eee;
+            padding: 0.5rem;
+        }
+        
+        .chat-input input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .chat-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 999;
+        }
+        
+        /* Badges */
+        .badge {
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+        }
+        
+        .badge-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .badge-warning {
+            background: #ffc107;
+            color: black;
+        }
+        
+        .badge-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        /* Alerts */
+        .alert {
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            animation: slideIn 0.5s ease;
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            width: 90%;
+            max-width: 500px;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -20px);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero-section {
+                text-align: center;
+                padding: 60px 0;
+            }
+            
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            
+            .navbar-brand {
+                font-size: 1.2rem;
+            }
+            
+            .chat-widget {
+                width: 100%;
+                bottom: 0;
+                right: 0;
+                border-radius: 15px 15px 0 0;
+            }
+            
+            .chat-toggle {
+                bottom: 10px;
+                right: 10px;
+            }
+        }
+        
+        /* Tabs */
+        .nav-tabs {
+            border-bottom: 2px solid #dee2e6;
+            margin-bottom: 20px;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .nav-tabs .nav-link {
+            color: #666;
+            font-weight: 500;
+            border: none;
+            padding: 0.75rem 1rem;
+            white-space: nowrap;
+        }
+        
+        .nav-tabs .nav-link.active {
+            color: #667eea;
+            border-bottom: 2px solid #667eea;
+            background: transparent;
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 40px;
+        }
+        
+        footer a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            color: #667eea;
+        }
+        
+        /* Progress Bar */
+        .progress {
+            height: 10px;
+            border-radius: 5px;
+            margin: 1rem 0;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== NAVIGATION BAR ========== -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <i class="fas fa-heartbeat me-2"></i>SereneCare Nursing
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('home')">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('patients')">Patients</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('staff')">Staff</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('reviews')">Reviews</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('payment')">Payment</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('training')">Training</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('support')">Support</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ========== HOME SECTION ========== -->
+<div id="home-section" class="section">
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold">Professional Nursing Care at Home</h1>
+                    <p class="lead">24/7 compassionate care for your loved ones with trained medical staff</p>
+                    <button class="btn btn-primary btn-lg me-2" onclick="showSection('patients')">Get Care Now</button>
+                    <button class="btn btn-outline-light btn-lg" onclick="showSection('services')">Our Services</button>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                         alt="Nurse with patient" class="img-fluid rounded-3 shadow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Our Healthcare Services</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <i class="fas fa-user-nurse fa-3x mb-3"></i>
+                        <h4>Elderly Care</h4>
+                        <p>24/7 specialized care for seniors with medical needs</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <i class="fas fa-child fa-3x mb-3"></i>
+                        <h4>Pediatric Care</h4>
+                        <p>Expert nursing care for children with special needs</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <i class="fas fa-baby fa-3x mb-3"></i>
+                        <h4>Post-Natal Care</h4>
+                        <p>Mother and baby care after delivery</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <i class="fas fa-heartbeat fa-3x mb-3"></i>
+                        <h4>Critical Care</h4>
+                        <p>ICU setup at home with ventilators</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <i class="fas fa-bone fa-3x mb-3"></i>
+                        <h4>Physiotherapy</h4>
+                        <p>Rehabilitation and physiotherapy at home</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <i class="fas fa-syringe fa-3x mb-3"></i>
+                        <h4>Medication Management</h4>
+                        <p>Proper medication and injection services</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ========== PATIENTS SECTION ========== -->
+<div id="patients-section" class="section" style="display: none;">
+    <div class="container py-5">
+        <h2 class="text-center mb-4">Patient Management System</h2>
+        
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-users me-2"></i>Current Patients
+                    </div>
+                    <div class="card-body">
+                        <div class="patient-list" id="patientList">
+                            <!-- Patients will be added here dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-user-plus me-2"></i>Add New Patient
+                    </div>
+                    <div class="card-body">
+                        <form onsubmit="addPatient(event)">
+                            <input type="text" class="form-control" id="patientName" placeholder="Patient Name" required>
+                            <select class="form-control" id="patientCare" required>
+                                <option value="">Select Care Type</option>
+                                <option>Elderly Care</option>
+                                <option>Pediatric Care</option>
+                                <option>Post-Natal Care</option>
+                                <option>Critical Care</option>
+                                <option>Physiotherapy</option>
+                            </select>
+                            <input type="text" class="form-control" id="patientRoom" placeholder="Room Number" required>
+                            <button type="submit" class="btn btn-success">Add Patient</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-chart-bar me-2"></i>Patient Statistics
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <div class="dashboard-card">
+                                    <i class="fas fa-users"></i>
+                                    <h3 id="totalPatients">0</h3>
+                                    <p>Total Patients</p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="dashboard-card">
+                                    <i class="fas fa-user-check"></i>
+                                    <h3 id="activePatients">0</h3>
+                                    <p>Active Patients</p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="dashboard-card">
+                                    <i class="fas fa-procedures"></i>
+                                    <h3 id="dischargedPatients">0</h3>
+                                    <p>Discharged</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== STAFF SECTION ========== -->
+<div id="staff-section" class="section" style="display: none;">
+    <div class="container py-5">
+        <h2 class="text-center mb-4">Our Nursing Staff</h2>
+        
+        <div class="row mb-4">
+            <div class="col-md-6 mx-auto">
+                <input type="text" class="form-control" id="staffSearch" placeholder="Search staff by name or specialization..." onkeyup="searchStaff()">
+            </div>
+        </div>
+        
+        <div class="row" id="staffList">
+            <!-- Staff will be added here dynamically -->
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-chart-line me-2"></i>Staff Performance
+                    </div>
+                    <div class="card-body">
+                        <div class="progress mb-3">
+                            <div class="progress-bar" style="width: 85%">Overall Rating: 4.5/5</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== REVIEWS SECTION ========== -->
+<div id="reviews-section" class="section" style="display: none;">
+    <div class="container py-5">
+        <h2 class="text-center mb-4">Patient Reviews & Ratings</h2>
+        
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <i class="fas fa-star me-2"></i>Write a Review
+                    </div>
+                    <div class="card-body">
+                        <form onsubmit="addReview(event)">
+                            <input type="text" class="form-control" id="reviewerName" placeholder="Your Name" required>
+                            <select class="form-control" id="reviewRating" required>
+                                <option value="">Rating</option>
+                                <option value="5">5 - Excellent</option>
+                                <option value="4">4 - Very Good</option>
+                                <option value="3">3 - Good</option>
+                                <option value="2">2 - Average</option>
+                                <option value="1">1 - Poor</option>
+                            </select>
+                            <textarea class="form-control" id="reviewText" rows="3" placeholder="Your Review" required></textarea>
+                            <button type="submit" class="btn btn-primary">Submit Review</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-comments me-2"></i>Recent Reviews
+                    </div>
+                    <div class="card-body">
+                        <div id="reviewsList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== PAYMENT SECTION ========== -->
+<div id="payment-section" class="section" style="display: none;">
+    <div class="container py-5">
+        <h2 class="text-center mb-4">Payment Portal</h2>
+        
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-credit-card me-2"></i>Select Payment Method
+                    </div>
+                    <div class="card-body">
+                        <div class="payment-method" onclick="selectPaymentMethod('card')">
+                            <i class="fas fa-credit-card"></i>
+                            <h5>Credit/Debit Card</h5>
+                        </div>
+                        <div class="payment-method" onclick="selectPaymentMethod('upi')">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h5>UPI (Google Pay/PhonePe)</h5>
+                        </div>
+                        <div class="payment-method" onclick="selectPaymentMethod('netbanking')">
+                            <i class="fas fa-university"></i>
+                            <h5>Net Banking</h5>
+                        </div>
+                        <div class="payment-method" onclick="selectPaymentMethod('cash')">
+                            <i class="fas fa-money-bill"></i>
+                            <h5>Cash</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-file-invoice me-2"></i>Payment Details
+                    </div>
+                    <div class="card-body">
+                        <form onsubmit="processPayment(event)">
+                            <input type="text" class="form-control" placeholder="Patient Name" required>
+                            <input type="number" class="form-control" placeholder="Amount (₹)" required>
+                            <select class="form-control" required>
+                                <option value="">Service Type</option>
+                                <option>Daily Care - ₹2000/day</option>
+                                <option>Critical Care - ₹5000/day</option>
+                                <option>Physiotherapy - ₹1000/session</option>
+                                <option>Monthly Package - ₹45000</option>
+                            </select>
+                            <button type="submit" class="btn btn-success">Pay Now</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== TRAINING SECTION ========== -->
+<div id="training-section" class="section" style="display: none;">
+    <div class="container py-5">
+        <h2 class="text-center mb-4">Staff Training Modules</h2>
+        
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="training-module">
+                    <i class="fas fa-heartbeat fa-3x mb-3"></i>
+                    <h4>Basic Life Support</h4>
+                    <p>CPR, emergency response, and basic life support techniques</p>
+                    <div class="progress">
+                        <div class="progress-bar" style="width: 75%">75% Complete</div>
+                    </div>
+                    <button class="btn btn-light mt-3">Continue Training</button>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="training-module">
+                    <i class="fas fa-user-nurse fa-3x mb-3"></i>
+                    <h4>Elderly Care Specialist</h4>
+                    <p>Specialized care for senior citizens</p>
+                    <div class="progress">
+                        <div class="progress-bar" style="width: 60%">60% Complete</div>
+                    </div>
+                    <button class="btn btn-light mt-3">Continue Training</button>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="training-module">
+                    <i class="fas fa-baby fa-3x mb-3"></i>
+                    <h4>Pediatric Care</h4>
+                    <p>Child care and pediatric emergency response</p>
+                    <div class="progress">
+                        <div class="progress-bar" style="width: 40%">40% Complete</div>
+                    </div>
+                    <button class="btn btn-light mt-3">Start Training</button>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="training-module">
+                    <i class="fas fa-syringe fa-3x mb-3"></i>
+                    <h4>Medication Management</h4>
+                    <p>Proper medication administration and management</p>
+                    <div class="progress">
+                        <div class="progress-bar" style="width: 90%">90% Complete</div>
+                    </div>
+                    <button class="btn btn-light mt-3">Continue Training</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== SUPPORT SECTION ========== -->
+<div id="support-section" class="section" style="display: none;">
+    <div class="container py-5">
+        <h2 class="text-center mb-4">Customer Support</h2>
+        
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-headset me-2"></i>Contact Support
+                    </div>
+                    <div class="card-body">
+                        <form onsubmit="submitSupport(event)">
+                            <input type="text" class="form-control" placeholder="Your Name" required>
+                            <input type="email" class="form-control" placeholder="Email" required>
+                            <input type="tel" class="form-control" placeholder="Phone Number" required>
+                            <select class="form-control" required>
+                                <option value="">Issue Type</option>
+                                <option>Billing Issue</option>
+                                <option>Staff Related</option>
+                                <option>Service Complaint</option>
+                                <option>General Inquiry</option>
+                            </select>
+                            <textarea class="form-control" rows="3" placeholder="Describe your issue" required></textarea>
+                            <button type="submit" class="btn btn-primary">Submit Ticket</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-phone-alt me-2"></i>Quick Contact
+                    </div>
+                    <div class="card-body text-center">
+                        <div class="mb-4">
+                            <i class="fas fa-phone fa-2x text-primary mb-2"></i>
+                            <h5>24/7 Helpline</h5>
+                            <p>+91 98765 43210</p>
+                        </div>
+                        <div class="mb-4">
+                            <i class="fas fa-envelope fa-2x text-primary mb-2"></i>
+                            <h5>Email</h5>
+                            <p>support@serenecare.com</p>
+                        </div>
+                        <div>
+                            <i class="fas fa-map-marker-alt fa-2x text-primary mb-2"></i>
+                            <h5>Address</h5>
+                            <p>123 Healthcare Avenue, New Delhi - 110001</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== REFERRAL SYSTEM ========== -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6">
+                <h2>Refer & Earn</h2>
+                <p>Refer a patient or doctor and get ₹1000 reward</p>
+                <form onsubmit="addReferral(event)">
+                    <input type="text" class="form-control" placeholder="Your Name" required>
+                    <input type="email" class="form-control" placeholder="Referral Email" required>
+                    <input type="tel" class="form-control" placeholder="Referral Phone" required>
+                    <button type="submit" class="btn btn-primary">Submit Referral</button>
+                </form>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                     class="img-fluid rounded-3" alt="Referral">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== CHAT SUPPORT ========== -->
+<div class="chat-toggle" onclick="toggleChat()">
+    <i class="fas fa-comment"></i>
+</div>
+
+<div class="chat-widget" id="chatWidget">
+    <div class="chat-header" onclick="toggleChat()">
+        <i class="fas fa-comment"></i> Chat with us
+        <span class="float-end"><i class="fas fa-minus"></i></span>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+        <div class="mb-2">
+            <strong>Support:</strong> Hello! How can we help you today?
+        </div>
+    </div>
+    <div class="chat-input">
+        <input type="text" id="chatInput" placeholder="Type your message..." onkeypress="sendChatMessage(event)">
+    </div>
+</div>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h5>SereneCare Nursing</h5>
+                <p>Professional healthcare at your doorstep with compassion and expertise.</p>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5>Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#" onclick="showSection('home')">Home</a></li>
+                    <li><a href="#" onclick="showSection('patients')">Patients</a></li>
+                    <li><a href="#" onclick="showSection('staff')">Staff</a></li>
+                    <li><a href="#" onclick="showSection('reviews')">Reviews</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5>Contact Info</h5>
+                <p><i class="fas fa-phone me-2"></i> +91 98765 43210</p>
+                <p><i class="fas fa-envelope me-2"></i> info@serenecare.com</p>
+                <p><i class="fas fa-clock me-2"></i> 24/7 Service</p>
+            </div>
+        </div>
+        <hr class="bg-light">
+        <div class="text-center">
+            <p>&copy; 2024 SereneCare Nursing Services. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ========== JAVASCRIPT ========== -->
+<script>
+    // ========== GLOBAL VARIABLES ==========
+    let patients = JSON.parse(localStorage.getItem('patients')) || [];
+    let staff = [
+        { id: 1, name: 'Priya Sharma', role: 'Senior Nurse', specialization: 'Elderly Care', experience: '10 years', rating: 4.9, image: 'https://randomuser.me/api/portraits/women/1.jpg' },
+        { id: 2, name: 'Rajesh Kumar', role: 'Critical Care Nurse', specialization: 'Critical Care', experience: '8 years', rating: 4.7, image: 'https://randomuser.me/api/portraits/men/2.jpg' },
+        { id: 3, name: 'Anita Patel', role: 'Pediatric Nurse', specialization: 'Pediatric Care', experience: '6 years', rating: 5.0, image: 'https://randomuser.me/api/portraits/women/3.jpg' },
+        { id: 4, name: 'Vikram Singh', role: 'Physiotherapist', specialization: 'Physiotherapy', experience: '7 years', rating: 4.8, image: 'https://randomuser.me/api/portraits/men/4.jpg' }
+    ];
+    let reviews = JSON.parse(localStorage.getItem('reviews')) || [];
+    
+    // ========== INITIALIZE ==========
+    document.addEventListener('DOMContentLoaded', function() {
+        updateAllSections();
+    });
+    
+    // ========== SECTION NAVIGATION ==========
+    function showSection(sectionName) {
+        // Hide all sections
+        document.querySelectorAll('.section').forEach(section => {
+            section.style.display = 'none';
+        });
+        
+        // Show selected section
+        document.getElementById(sectionName + '-section').style.display = 'block';
+        
+        // Update content
+        updateAllSections();
+    }
+    
+    // ========== UPDATE ALL SECTIONS ==========
+    function updateAllSections() {
+        updatePatientList();
+        updateStaffList();
+        updateReviewsList();
+        updateDashboardStats();
+    }
+    
+    // ========== PATIENT FUNCTIONS ==========
+    function addPatient(event) {
+        event.preventDefault();
+        
+        const name = document.getElementById('patientName').value;
+        const care = document.getElementById('patientCare').value;
+        const room = document.getElementById('patientRoom').value;
+        
+        if (!name || !care || !room) {
+            showAlert('Please fill all fields', 'danger');
+            return;
+        }
+        
+        const newPatient = {
+            id: Date.now(),
+            name: name,
+            careType: care,
+            room: room,
+            status: 'Active',
+            admittedDate: new Date().toLocaleDateString()
+        };
+        
+        patients.push(newPatient);
+        localStorage.setItem('patients', JSON.stringify(patients));
+        
+        showAlert('Patient added successfully!', 'success');
+        updatePatientList();
+        updateDashboardStats();
+        
+        // Clear form
+        document.getElementById('patientName').value = '';
+        document.getElementById('patientCare').value = '';
+        document.getElementById('patientRoom').value = '';
+    }
+    
+    function updatePatientList() {
+        const patientList = document.getElementById('patientList');
+        if (!patientList) return;
+        
+        patientList.innerHTML = '';
+        
+        if (patients.length === 0) {
+            patientList.innerHTML = '<p class="text-center">No patients added yet</p>';
+            return;
+        }
+        
+        patients.forEach(patient => {
+            const patientItem = document.createElement('div');
+            patientItem.className = 'patient-item';
+            patientItem.innerHTML = `
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="mb-0">${patient.name}</h6>
+                        <small>${patient.room} - ${patient.careType}</small>
+                    </div>
+                    <span class="badge bg-${patient.status === 'Active' ? 'success' : 'secondary'}">${patient.status}</span>
+                </div>
+                <small class="text-muted">Admitted: ${patient.admittedDate}</small>
+            `;
+            patientList.appendChild(patientItem);
+        });
+    }
+    
+    // ========== STAFF FUNCTIONS ==========
+    function updateStaffList() {
+        const staffList = document.getElementById('staffList');
+        if (!staffList) return;
+        
+        staffList.innerHTML = '';
+        
+        staff.forEach(member => {
+            const stars = getStarRating(member.rating);
+            const staffCard = document.createElement('div');
+            staffCard.className = 'col-md-3 col-6';
+            staffCard.innerHTML = `
+                <div class="staff-card">
+                    <img src="${member.image}" alt="${member.name}">
+                    <h5>${member.name}</h5>
+                    <p class="text-primary">${member.role}</p>
+                    <p>${member.specialization}</p>
+                    <p>${member.experience}</p>
+                    <div class="rating">
+                        ${stars} (${member.rating})
+                    </div>
+                </div>
+            `;
+            staffList.appendChild(staffCard);
+        });
+    }
+    
+    function searchStaff() {
+        const searchTerm = document.getElementById('staffSearch').value.toLowerCase();
+        const filteredStaff = staff.filter(member => 
+            member.name.toLowerCase().includes(searchTerm) ||
+            member.specialization.toLowerCase().includes(searchTerm)
+        );
+        
+        const staffList = document.getElementById('staffList');
+        staffList.innerHTML = '';
+        
+        filteredStaff.forEach(member => {
+            const stars = getStarRating(member.rating);
+            staffList.innerHTML += `
+                <div class="col-md-3 col-6">
+                    <div class="staff-card">
+                        <img src="${member.image}" alt="${member.name}">
+                        <h5>${member.name}</h5>
+                        <p class="text-primary">${member.role}</p>
+                        <p>${member.specialization}</p>
+                        <p>${member.experience}</p>
+                        <div class="rating">${stars} (${member.rating})</div>
+                    </div>
+                </div>
+            `;
+        });
+    }
+    
+    // ========== REVIEW FUNCTIONS ==========
+    function addReview(event) {
+        event.preventDefault();
+        
+        const name = document.getElementById('reviewerName').value;
+        const rating = document.getElementById('reviewRating').value;
+        const text = document.getElementById('reviewText').value;
+        
+        if (!name || !rating || !text) {
+            showAlert('Please fill all fields', 'danger');
+            return;
+        }
+        
+        const newReview = {
+            id: Date.now(),
+            name: name,
+            rating: parseInt(rating),
+            text: text,
+            date: new Date().toLocaleDateString()
+        };
+        
+        reviews.unshift(newReview);
+        localStorage.setItem('reviews', JSON.stringify(reviews));
+        
+        showAlert('Thank you for your review!', 'success');
+        updateReviewsList();
+        
+        // Clear form
+        document.getElementById('reviewerName').value = '';
+        document.getElementById('reviewRating').value = '';
+        document.getElementById('reviewText').value = '';
+    }
+    
+    function updateReviewsList() {
+        const reviewsList = document.getElementById('reviewsList');
+        if (!reviewsList) return;
+        
+        reviewsList.innerHTML = '';
+        
+        if (reviews.length === 0) {
+            reviewsList.innerHTML = '<p class="text-center">No reviews yet. Be the first to review!</p>';
+            return;
+        }
+        
+        reviews.slice(0, 5).forEach(review => {
+            const stars = getStarRating(review.rating);
+            reviewsList.innerHTML += `
+                <div class="review-item">
+                    <div class="d-flex justify-content-between">
+                        <h6>${review.name}</h6>
+                        <div class="rating">${stars}</div>
+                    </div>
+                    <p>${review.text}</p>
+                    <small class="text-muted">${review.date}</small>
+                </div>
+            `;
+        });
+    }
+    
+    // ========== PAYMENT FUNCTIONS ==========
+    let selectedPaymentMethod = '';
+    
+    function selectPaymentMethod(method) {
+        selectedPaymentMethod = method;
+        
+        // Remove selected class from all
+        document.querySelectorAll('.payment-method').forEach(el => {
+            el.classList.remove('selected');
+        });
+        
+        // Add selected class to clicked
+        event.currentTarget.classList.add('selected');
+    }
+    
+    function processPayment(event) {
+        event.preventDefault();
+        
+        if (!selectedPaymentMethod) {
+            showAlert('Please select a payment method', 'danger');
+            return;
+        }
+        
+        showAlert('Payment processed successfully!', 'success');
+        selectedPaymentMethod = '';
+    }
+    
+    // ========== REFERRAL FUNCTIONS ==========
+    function addReferral(event) {
+        event.preventDefault();
+        
+        showAlert('Referral submitted! You will earn ₹1000 when confirmed.', 'success');
+        event.target.reset();
+    }
+    
+    // ========== SUPPORT FUNCTIONS ==========
+    function submitSupport(event) {
+        event.preventDefault();
+        
+        showAlert('Support ticket submitted! We will contact you soon.', 'success');
+        event.target.reset();
+    }
+    
+    // ========== DASHBOARD STATISTICS ==========
+    function updateDashboardStats() {
+        const totalPatients = document.getElementById('totalPatients');
+        const activePatients = document.getElementById('activePatients');
+        const dischargedPatients = document.getElementById('dischargedPatients');
+        
+        if (totalPatients) {
+            totalPatients.textContent = patients.length;
+        }
+        
+        if (activePatients) {
+            const active = patients.filter(p => p.status === 'Active').length;
+            activePatients.textContent = active;
+        }
+        
+        if (dischargedPatients) {
+            const discharged = patients.filter(p => p.status === 'Discharged').length;
+            dischargedPatients.textContent = discharged;
+        }
+    }
+    
+    // ========== CHAT FUNCTIONS ==========
+    function toggleChat() {
+        const chat = document.getElementById('chatWidget');
+        if (chat.style.display === 'block') {
+            chat.style.display = 'none';
+        } else {
+            chat.style.display = 'block';
+        }
+    }
+    
+    function sendChatMessage(event) {
+        if (event.key === 'Enter') {
+            const input = document.getElementById('chatInput');
+            const message = input.value;
+            
+            if (message.trim()) {
+                const chatMessages = document.getElementById('chatMessages');
+                chatMessages.innerHTML += `
+                    <div class="mb-2 text-end">
+                        <strong>You:</strong> ${message}
+                    </div>
+                    <div class="mb-2">
+                        <strong>Support:</strong> Thanks for your message. A representative will respond shortly.
+                    </div>
+                `;
+                input.value = '';
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+        }
+    }
+    
+    // ========== HELPER FUNCTIONS ==========
+    function getStarRating(rating) {
+        let stars = '';
+        for (let i = 1; i <= 5; i++) {
+            if (i <= rating) {
+                stars += '<i class="fas fa-star text-warning"></i>';
+            } else if (i - 0.5 <= rating) {
+                stars += '<i class="fas fa-star-half-alt text-warning"></i>';
+            } else {
+                stars += '<i class="far fa-star text-warning"></i>';
+            }
+        }
+        return stars;
+    }
+    
+    function showAlert(message, type) {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert alert-${type}`;
+        alertDiv.innerHTML = message;
+        
+        document.body.appendChild(alertDiv);
+        
+        setTimeout(() => {
+            alertDiv.remove();
+        }, 3000);
+    }
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
